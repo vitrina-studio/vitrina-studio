@@ -3,3 +3,6 @@
 
 # Local Wrangler folder
 .wrangler/
+
+# Local Impeccable config (hook disabled for this project)
+.impeccable/

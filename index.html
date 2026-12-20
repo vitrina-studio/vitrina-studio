@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vitrina Studio — Diseño Web & Branding | Lima, Perú</title>
-  <meta name="description" content="Diseño web, branding y presencia digital para negocios locales en Lima. Webs rápidas y seguras, kit de marca y sistema de pedidos por WhatsApp. Agenda tu sesión estratégica gratuita.">
+  <title>Vitrina Studio · Diseño web y branding en Perú</title>
+  <meta name="description" content="Webs y marcas para restaurantes, tiendas y emprendedores en todo el Perú: web lista para Google, kit de marca y pedidos por WhatsApp. Agenda tu sesión gratuita de 30 minutos.">
   <link rel="canonical" href="https://vitrina-studio.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vitrina-studio.com/">
-  <meta property="og:title" content="Vitrina Studio — Diseño Web & Branding | Lima, Perú">
-  <meta property="og:description" content="Haz que tu marca destaque. Webs rápidas y seguras, branding y pedidos por WhatsApp para negocios locales en Lima.">
+  <meta property="og:title" content="Vitrina Studio · Diseño web y branding en Perú">
+  <meta property="og:description" content="Webs y marcas para restaurantes, tiendas y emprendedores en todo el Perú: web lista para Google, kit de marca y pedidos por WhatsApp. Agenda tu sesión gratuita de 30 minutos.">
   <meta property="og:image" content="https://vitrina-studio.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vitrina Studio — Diseño Web & Branding | Lima, Perú">
-  <meta name="twitter:description" content="Haz que tu marca destaque. Webs rápidas y seguras, branding y pedidos por WhatsApp para negocios locales en Lima.">
+  <meta name="twitter:title" content="Vitrina Studio · Diseño web y branding en Perú">
+  <meta name="twitter:description" content="Webs y marcas para restaurantes, tiendas y emprendedores en todo el Perú: web lista para Google, kit de marca y pedidos por WhatsApp. Agenda tu sesión gratuita de 30 minutos.">
   <meta name="twitter:image" content="https://vitrina-studio.com/assets/og-image.png">
 
   <!-- Favicons -->
@@ -28,6 +28,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0B0B0B">
+  <meta name="color-scheme" content="dark">
 
   <!-- Fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +50,7 @@
       "addressLocality": "Lima",
       "addressCountry": "PE"
     },
-    "areaServed": "Lima",
+    "areaServed": "PE",
     "priceRange": "$$",
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -57,9 +58,7 @@
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diseño Web" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding e Identidad de Marca" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Presencia Digital" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema de Pedidos por WhatsApp" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tienda Virtual" } }
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema de Pedidos por WhatsApp" } }
       ]
     }
   }
@@ -72,8 +71,8 @@
       --sup-1:#111111;
       --sup-2:#161616;
       --sup-3:#1a1a1a;
-      --azul:#3B82F6;
-      --azul-press:#2563EB;
+      --azul:#1E90FF;
+      --azul-press:#0F6FCC;
       --blanco:#FFFFFF;
       --gris-1:#C3C7CF;   /* texto secundario */
       --gris-2:#8B919D;   /* caption */
@@ -83,7 +82,7 @@
       --cuerpo:'DM Sans',sans-serif;
 
       /* Jerarquía tipográfica fija — 5 niveles */
-      --t-h1:clamp(2.5rem, 1.2rem + 6vw, 5rem);
+      --t-h1:clamp(1.8rem, 0.7rem + 6.5vw, 5rem);
       --t-h2:clamp(1.75rem, 1.1rem + 3vw, 3rem);
       --t-h3:clamp(1.15rem, 1rem + .8vw, 1.5rem);
       --t-cuerpo:clamp(1rem, .95rem + .25vw, 1.125rem);
@@ -98,7 +97,7 @@
     }
 
     *{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 48px)}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 48px);color-scheme:dark}
     body{
       background:var(--negro);
       color:var(--blanco);
@@ -109,7 +108,7 @@
       overflow-x:hidden;
     }
     img{display:block;max-width:100%;height:auto}
-    a{color:inherit;text-decoration:none}
+    a{color:inherit;text-decoration:none;touch-action:manipulation}
     ul{list-style:none}
 
     h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em}
@@ -121,13 +120,6 @@
 
     .contenedor{width:min(var(--ancho), 100% - var(--s-4));margin-inline:auto}
     section{padding-block:clamp(56px, 5vw + 32px, 112px);position:relative}
-
-    .eyebrow{
-      display:inline-flex;align-items:center;gap:var(--s-1);
-      font-size:var(--t-caption);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-      color:var(--azul);margin-bottom:var(--s-3);
-    }
-    .eyebrow::before{content:"";width:24px;height:2px;background:var(--azul)}
 
     /* ============ EL CRISTAL ============ */
     #cristal{
@@ -142,16 +134,23 @@
       min-height:48px;padding:12px 26px;border-radius:var(--radio);
       font-family:var(--cuerpo);font-size:1rem;font-weight:600;line-height:1.2;
       cursor:pointer;border:none;transition:background-color .18s ease, border-color .18s ease, transform .12s ease;
-      text-align:center;
+      text-align:center;touch-action:manipulation;
     }
     .btn svg{flex:none}
-    .btn-primario{background:var(--azul);color:var(--blanco)}
-    .btn-primario:hover{background:#5593F8}
-    .btn-primario:active{background:var(--azul-press);transform:translateY(1px)}
+    .btn-primario{background:var(--azul);color:#0D0D0D}
+    .btn-primario:hover{background:#4DA6FF}
+    .btn-primario:active{background:#3399FF;transform:translateY(1px)}
     .btn-secundario{background:transparent;color:var(--blanco);border:1.5px solid rgba(255,255,255,.22)}
     .btn-secundario:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.04)}
     .btn-secundario:active{border-color:var(--blanco);transform:translateY(1px)}
     :focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:4px}
+
+    .skip-link{
+      position:absolute;top:-100%;left:var(--s-2);z-index:100;
+      background:var(--azul);color:#0D0D0D;padding:12px 20px;border-radius:var(--radio);
+      font-weight:600;text-decoration:none;transition:top .15s ease;
+    }
+    .skip-link:focus{top:var(--s-2)}
 
     /* ============ 1. BARRA DE CONFIANZA ============ */
     .barra-confianza{
@@ -186,7 +185,6 @@
       display:inline-flex;align-items:center;justify-content:center;
       width:44px;height:44px;background:transparent;border:none;color:var(--blanco);cursor:pointer;border-radius:var(--radio);
     }
-    .nav-cta-movil{min-height:44px;padding:10px 16px;font-size:.9rem}
     .acciones-nav{display:flex;align-items:center;gap:var(--s-2)}
 
     .menu-movil{
@@ -202,7 +200,7 @@
     @media (min-width:900px){
       .nav-links{display:flex}
       .nav-cta{display:inline-flex}
-      .hamburguesa,.nav-cta-movil{display:none}
+      .hamburguesa{display:none}
     }
 
     /* ============ 3. HERO ============ */
@@ -263,12 +261,8 @@
     .grid-servicios{display:grid;gap:var(--s-3);margin-top:var(--s-6)}
     @media (min-width:768px){.grid-servicios{grid-template-columns:repeat(3,1fr)}}
     .servicio{
-      background:var(--sup-2);border:1px solid var(--linea);border-radius:var(--radio);
-      padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-2);
-    }
-    .icono-caja{
-      width:48px;height:48px;border-radius:var(--radio);
-      background:rgba(59,130,246,.12);display:flex;align-items:center;justify-content:center;color:var(--azul);
+      display:flex;flex-direction:column;gap:var(--s-2);
+      padding-top:var(--s-3);border-top:2px solid var(--linea);
     }
     .servicio p{color:var(--gris-1);font-size:.97rem}
 
@@ -283,22 +277,23 @@
     }
     .plan h3{font-size:1.25rem}
     .plan .ideal{color:var(--gris-2);font-size:var(--t-caption);min-height:2.6em}
+    .plan p{font-size:.94rem;color:var(--gris-1);line-height:1.45}
     .plan ul{display:flex;flex-direction:column;gap:10px;margin-block:var(--s-2);flex:1}
     .plan li{display:flex;gap:10px;align-items:flex-start;color:var(--gris-1);font-size:.94rem;line-height:1.45}
     .plan li svg{flex:none;color:var(--azul);margin-top:3px}
     .plan li strong{color:var(--blanco);font-weight:600}
     .plan .nota{font-size:var(--t-caption);color:var(--gris-2);margin-top:calc(var(--s-1) * -1)}
-    .plan .btn{width:100%}
+    .planes-cta{display:flex;justify-content:center;margin-top:var(--s-6)}
     .plan-destacado{
-      background:var(--sup-3);border-color:rgba(59,130,246,.55);
-      box-shadow:0 0 0 1px rgba(59,130,246,.35), 0 12px 40px rgba(59,130,246,.18);
+      background:var(--sup-3);border-color:rgba(30,144,255,.55);
+      box-shadow:0 0 0 1px rgba(30,144,255,.35), 0 12px 40px rgba(30,144,255,.18);
     }
     @media (min-width:1100px){
       .plan-destacado{transform:scale(1.035)}
     }
     .etiqueta{
       position:absolute;top:calc(var(--s-2) * -1);left:var(--s-4);
-      background:var(--azul);color:var(--blanco);
+      background:var(--azul);color:#0D0D0D;
       font-size:.78rem;font-weight:600;letter-spacing:.04em;
       padding:5px 12px;border-radius:var(--radio);
     }
@@ -309,8 +304,7 @@
     @media (min-width:1100px){.grid-proceso{grid-template-columns:repeat(3,1fr)}}
     .paso{
       counter-increment:paso;
-      background:var(--sup-2);border:1px solid var(--linea);border-radius:var(--radio);
-      padding:var(--s-4);
+      border-left:2px solid var(--linea);padding-left:var(--s-4);
     }
     .paso::before{
       content:counter(paso, decimal-leading-zero);
@@ -369,7 +363,7 @@
       box-shadow:
         0 8px 20px rgba(0,0,0,.3),
         0 40px 80px rgba(0,0,0,.55),
-        0 0 0 1px rgba(59,130,246,.25);
+        0 0 0 1px rgba(30,144,255,.25);
       cursor:pointer;
     }
 
@@ -387,7 +381,7 @@
       color:rgba(255,255,255,.2);flex:none;
     }
     .browser-url{
-      flex:1;
+      flex:1;min-width:0;
       font-size:.7rem;color:rgba(255,255,255,.3);
       font-family:var(--cuerpo);letter-spacing:.03em;
       white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -419,9 +413,9 @@
     /* Badge flotante dentro de la imagen */
     .slide-badge{
       position:absolute;bottom:14px;left:14px;z-index:2;
-      background:rgba(59,130,246,.12);
+      background:rgba(30,144,255,.12);
       -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-      border:1px solid rgba(59,130,246,.25);
+      border:1px solid rgba(30,144,255,.25);
       border-radius:100px;
       padding:4px 13px;
       font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
@@ -445,7 +439,7 @@
       color:var(--gris-2);transition:border-color .25s, color .25s, background .25s;
     }
     a.slide:hover .slide-arrow{
-      border-color:var(--azul);color:var(--azul);background:rgba(59,130,246,.10);
+      border-color:var(--azul);color:var(--azul);background:rgba(30,144,255,.10);
     }
 
     /* Slide placeholder especial */
@@ -458,15 +452,15 @@
       text-align:center;color:var(--gris-2);
     }
     .slide-placeholder .placeholder-inner svg{
-      color:rgba(59,130,246,.35);margin-bottom:var(--s-2);
+      color:rgba(30,144,255,.35);margin-bottom:var(--s-2);
     }
 
     /* ============ 9. POR QUÉ VITRINA ============ */
     .porque{background:var(--sup-1);border-block:1px solid var(--linea)}
     .grid-porque{display:grid;gap:var(--s-3);margin-top:var(--s-6)}
     @media (min-width:768px){.grid-porque{grid-template-columns:repeat(2,1fr)}}
-    .razon{display:flex;gap:var(--s-3);align-items:flex-start}
-    .razon p{color:var(--gris-1);font-size:.97rem;margin-top:6px}
+    .razon{display:flex;flex-direction:column;gap:var(--s-2)}
+    .razon p{color:var(--gris-1);font-size:.97rem}
 
     /* ============ 10. SESIÓN ============ */
     #sesion{position:relative;overflow:hidden;padding-block:clamp(96px, 10vw, 160px)}
@@ -485,7 +479,7 @@
     .sesion-caja{
       background:rgba(13,13,13,.58);
       -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-      border:1px solid rgba(59,130,246,.4);border-radius:var(--radio);
+      border:1px solid rgba(30,144,255,.4);border-radius:var(--radio);
       padding:clamp(var(--s-4), 5vw, var(--s-8));
       display:grid;gap:var(--s-4);
     }
@@ -578,10 +572,11 @@
       width:58px;height:58px;border-radius:50%;
       background:var(--azul);color:var(--blanco);
       display:flex;align-items:center;justify-content:center;
-      box-shadow:0 6px 24px rgba(59,130,246,.45);
+      box-shadow:0 6px 24px rgba(30,144,255,.45);
       transition:background-color .18s ease, transform .12s ease;
+      touch-action:manipulation;
     }
-    .wsp-flotante:hover{background:#5593F8}
+    .wsp-flotante:hover{background:#4DA6FF}
     .wsp-flotante:active{background:var(--azul-press);transform:translateY(1px)}
 
     /* ============ REVEAL ============ */
@@ -591,13 +586,15 @@
     /* ============ CENTRADO EN MÓVIL ============ */
     @media (max-width:767px){
       section h2{text-align:center}
-      .eyebrow{width:100%;justify-content:center}
       .problema-cierre{text-align:center;margin-inline:auto}
       .carrusel-cabecera{justify-content:center;text-align:center}
       .carrusel-cabecera > div:first-child{width:100%}
-      .servicio,.paso{text-align:center}
-      .servicio .icono-caja{margin-inline:auto}
+      .servicio,.paso,.razon{text-align:center;border-left:none;padding-left:0}
       .sesion-accion .btn{width:100%}
+      .hero h1{max-width:none}
+      .marca{white-space:nowrap}
+      .wsp-flotante{width:48px;height:48px;right:14px;bottom:14px}
+      .wsp-flotante svg{width:22px;height:22px}
     }
     @media (prefers-reduced-motion: reduce){
       html{scroll-behavior:auto}
@@ -609,6 +606,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#inicio">Saltar al contenido</a>
+
 <canvas id="cristal" aria-hidden="true"></canvas>
 
 <div class="contenido">
@@ -617,8 +616,8 @@
   <div class="barra-confianza">
     <div class="contenedor">
       <span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        Lima, Perú
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Atendemos en todo el Perú
       </span>
       <!-- WA-PROVISIONAL: número personal temporal; cambiar por el de Vitrina al recuperarlo -->
       <a href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noopener">
@@ -643,7 +642,6 @@
       </div>
       <div class="acciones-nav">
         <a class="btn btn-primario nav-cta" href="#sesion">Agenda tu sesión</a>
-        <a class="btn btn-primario nav-cta-movil" href="#sesion">Agenda tu sesión</a>
         <button class="hamburguesa" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuMovil">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -660,7 +658,7 @@
   </div>
 
   <!-- 3. HERO -->
-  <header class="hero" id="inicio">
+  <header class="hero" id="inicio" tabindex="-1">
     <div class="hero-fondo" id="heroFondo" aria-hidden="true">
       <picture>
         <source media="(max-width:767px)" srcset="/assets/hero-lima-movil.webp">
@@ -669,13 +667,13 @@
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
     </div>
     <div class="contenedor">
-    <h1>Haz que tu marca <span class="acento">destaque</span></h1>
-    <p>Diseñamos webs y marcas que convierten visitas en clientes para restaurantes, tiendas y emprendedores de Lima. Para que tu negocio se vea online tan profesional como lo es en realidad.</p>
+    <h1>Tu negocio ya es bueno. Hagamos que se <span class="acento">note</span> en internet.</h1>
+    <p>Te armamos la web y la marca para que, cuando alguien te busque, encuentre algo que le dé ganas de escribirte. Y que te escriba directo a tu WhatsApp.</p>
     <div class="hero-ctas">
       <a class="btn btn-primario" href="#sesion">Agenda tu sesión gratuita</a>
       <a class="btn btn-secundario" href="#proyectos">Ver proyectos</a>
     </div>
-    <span class="caption">30 minutos por videollamada · Sin costo · Sin compromiso</span>
+    <span class="caption">Es una videollamada de 30 minutos y no cuesta nada.</span>
     </div>
   </header>
 
@@ -751,11 +749,11 @@
         <a class="slide slide-placeholder" href="#sesion" aria-label="Agendar sesión para tu proyecto">
           <div class="slide-browser">
             <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">tu-negocio.com</div>
+            <div class="browser-url">Tu negocio aquí</div>
           </div>
           <div class="slide-img-wrap">
             <div style="aspect-ratio:16/9;background:var(--sup-3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(59,130,246,.4)"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:rgba(30,144,255,.4)"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
               <span style="color:var(--gris-2);font-size:.9rem;letter-spacing:.04em">Próximo proyecto</span>
             </div>
             <span class="slide-badge">Tu turno</span>
@@ -778,56 +776,41 @@
   <!-- 4. EL PROBLEMA -->
   <section class="problema" id="problema">
     <div class="contenedor">
-      <span class="eyebrow">¿Te suena familiar?</span>
-      <h2 class="reveal">Tu negocio es bueno.<br>Online, nadie lo nota.</h2>
+      <h2 class="reveal">¿Te pasa esto?</h2>
       <div class="sintomas">
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <p><strong>Tu cliente te pide info por WhatsApp</strong> y le mandas capturas, audios y PDFs sueltos. Pierdes la venta antes de mostrar precio.</p>
+          <p><strong>Alguien te pide la carta o los precios</strong> y terminas mandando diez fotos, un audio y un PDF.</p>
         </div>
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
-          <p><strong>Tu negocio se ve bien en persona</strong>, pero tus fotos y tu Instagram no lo cuentan igual.</p>
+          <p><strong>Tu local se ve increíble en persona</strong>, pero en tu Instagram no se nota.</p>
         </div>
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <p><strong>Te buscan en Google</strong> y apareces después de todos tus competidores… si apareces.</p>
-        </div>
-        <div class="sintoma reveal">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <p><strong>Tienes un buen negocio</strong>, pero online pareces improvisado y eso te cuesta clientes todos los días.</p>
+          <p><strong>Te buscan en Google</strong> y salen otros antes que tú.</p>
         </div>
       </div>
-      <p class="problema-cierre reveal">Nada de esto se arregla con "publicar más". Se arregla con una base bien hecha: <strong>los planes de abajo existen exactamente para eso.</strong></p>
+      <p class="problema-cierre reveal">No es que trabajes mal. Es que todavía no tienes <strong>una vitrina online a la altura de tu negocio.</strong></p>
     </div>
   </section>
 
   <!-- 5. SERVICIOS -->
   <section id="servicios">
     <div class="contenedor">
-      <span class="eyebrow">Servicios</span>
-      <h2 class="reveal">Tres áreas, un objetivo:<br>que te elijan a ti</h2>
+      <h2 class="reveal">En qué te ayudamos</h2>
       <div class="grid-servicios">
         <article class="servicio reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Diseño Web</h3>
-          <p>Sitios estáticos hechos a medida: cargan en segundos, no se caen y no se hackean como un WordPress descuidado. Tu web lista para vender desde el primer día, con SEO técnico incluido.</p>
+          <h3>Tu web</h3>
+          <p>Hecha para tu negocio, no sacada de una plantilla. Se ve bien en el celular, tiene botón de WhatsApp y está lista para que Google te encuentre.</p>
         </article>
         <article class="servicio reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          </div>
-          <h3>Branding</h3>
-          <p>Logo, paleta de colores y tipografías que cuentan quién eres en un vistazo. Una identidad coherente desde tu fachada hasta tu perfil de Instagram, pensada para el cliente peruano.</p>
+          <h3>Tu marca</h3>
+          <p>Logo, colores y tipografías, con un manual en PDF para que todo lo que publiques se vea de la misma familia.</p>
         </article>
         <article class="servicio reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h3>Presencia Digital</h3>
-          <p>Que te encuentren y te compren: ficha de Google optimizada, datos estructurados, plantillas para redes y nuestro sistema de pedidos: tu cliente arma su pedido en la web y te llega listo a tu WhatsApp, sin que copies nada a mano.</p>
+          <h3>Que te encuentren</h3>
+          <p>Dejamos tu negocio bien presentado en Google Maps, con dirección, horario, fotos y teléfono. Te damos plantillas para tus redes y, si vendes por pedidos, un carrito que te manda el pedido completo a tu WhatsApp.</p>
         </article>
       </div>
     </div>
@@ -836,84 +819,71 @@
   <!-- 6. PLANES -->
   <section class="planes" id="planes">
     <div class="contenedor">
-      <span class="eyebrow">Planes</span>
-      <h2 class="reveal">Elige tu punto de partida</h2>
-      <p class="problema-cierre reveal" style="margin-top:var(--s-3)">Cada negocio es distinto, así que los precios se conversan en tu sesión gratuita. Sin sorpresas y sin letra chica.</p>
+      <h2 class="reveal">¿Por dónde empezamos?</h2>
+      <p class="problema-cierre reveal" style="margin-top:var(--s-3)">No ponemos precios aquí porque cada negocio necesita algo distinto. En la sesión vemos qué te sirve y te pasamos el costo.</p>
 
       <div class="grid-planes">
 
         <article class="plan reveal">
-          <h3>Presencia Básica</h3>
-          <p class="ideal">Ideal para: emprendedores, servicios locales y proyectos personales.</p>
+          <h3>Presencia Esencial</h3>
+          <p class="ideal">Para arrancar con algo simple y profesional.</p>
           <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Landing de 1 página (1 sección), diseñada a medida y responsive</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Botón de WhatsApp directo a tu chat</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>SEO base para aparecer en Google</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Web de 1 página, lista para celular</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Botón de WhatsApp</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Lo necesario para aparecer en Google</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Dominio y hosting gratis el primer año</strong></span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1 ronda de cambios incluida</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>2 rondas de cambios</span></li>
           </ul>
-          <a class="btn btn-secundario" href="#sesion">Cotiza en tu sesión gratuita</a>
         </article>
 
         <article class="plan plan-destacado reveal">
-          <span class="etiqueta">La más elegida</span>
+          <span class="etiqueta">Recomendado</span>
           <h3>Identidad Completa</h3>
-          <p class="ideal">Ideal para: restaurantes, cafeterías y tiendas que arrancan o se renuevan.</p>
+          <p class="ideal">Para negocios que venden todos los días y quieren verse como marca.</p>
           <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Todo lo de Presencia Básica</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Todo lo de Presencia Esencial</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Web de hasta 4 secciones</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Kit de marca: logo, paleta y tipografías</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Sistema de pedidos por WhatsApp con carrito</strong></span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Datos estructurados para Google</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Plantillas para redes sociales</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>2 rondas de cambios incluidas</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Logo, colores, tipografías y manual en PDF</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Pedidos por WhatsApp con carrito</strong></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tu horario y ubicación visibles en Google</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Plantillas para redes</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>4 rondas de cambios</span></li>
           </ul>
-          <a class="btn btn-primario" href="#sesion">Cotiza en tu sesión gratuita</a>
         </article>
 
         <article class="plan reveal">
-          <h3>Marca Profesional</h3>
-          <p class="ideal">Ideal para: negocios establecidos que quieren jugar en otra liga.</p>
+          <h3>Solo branding</h3>
+          <p class="ideal">Si ya tienes web o por ahora solo quieres tu marca.</p>
           <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Todo lo de Identidad Completa</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Web de hasta 7 secciones</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Kit de marca extendido</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Kit de lanzamiento en redes</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Email corporativo con tu dominio</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Reporte de resultados a 30 días</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>3 rondas de cambios incluidas</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Logo, colores, tipografías y manual en PDF</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>3 rondas de cambios</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Si después quieres la web, la cotizamos aparte</span></li>
           </ul>
-          <a class="btn btn-secundario" href="#sesion">Cotiza en tu sesión gratuita</a>
         </article>
 
         <article class="plan reveal">
-          <h3>Tienda Virtual</h3>
-          <p class="ideal">Ideal para: negocios que venden productos online y necesitan escalar.</p>
-          <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tienda en Shopify o WooCommerce, configurada con seguridad anti-hackeos</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Catálogo de productos cargado y organizado por categorías</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Pagos online configurados y probados</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Capacitación 1-a-1 para que la manejes tú sin depender de nadie</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>2 rondas de cambios incluidas</span></li>
-          </ul>
-          <p class="nota">La mensualidad de la plataforma y las comisiones de pago corren por cuenta del cliente.</p>
-          <a class="btn btn-secundario" href="#sesion">Cotiza en tu sesión gratuita</a>
+          <h3>A medida</h3>
+          <p class="ideal">¿Necesitas algo que no está aquí?</p>
+          <p>Por ejemplo, una tienda online donde tus clientes compren y paguen desde tu web, o una página con más secciones. Cuéntanos qué tienes en mente y te lo cotizamos.</p>
         </article>
 
       </div>
+      <div class="planes-cta reveal">
+        <a class="btn btn-primario" href="#sesion">Cotiza en tu sesión gratuita</a>
+      </div>
+      <p class="problema-cierre reveal" style="margin-top:var(--s-3);font-size:var(--t-caption);text-align:center;margin-inline:auto">Desde el segundo año, la renovación de dominio y hosting se cotiza. En la sesión te damos un aproximado.</p>
     </div>
   </section>
 
   <!-- 7. PROCESO -->
   <section id="proceso">
     <div class="contenedor">
-      <span class="eyebrow">Proceso</span>
       <h2 class="reveal">Así trabajamos, paso a paso</h2>
       <div class="grid-proceso">
-        <div class="paso reveal"><h3>Descubrimiento</h3><p>Conversamos sobre tu negocio, tus clientes y qué quieres lograr. Aquí nace tu hoja de ruta.</p></div>
+        <div class="paso reveal"><h3>Descubrimiento</h3><p>Conversamos sobre tu negocio, tus clientes y qué quieres lograr.</p></div>
         <div class="paso reveal"><h3>Propuesta</h3><p>Te presentamos alcance, plan recomendado y cotización clara. Apruebas antes de empezar.</p></div>
         <div class="paso reveal"><h3>Diseño</h3><p>Creamos la identidad visual y el diseño de tu web. Lo revisas y opinas en cada avance.</p></div>
-        <div class="paso reveal"><h3>Desarrollo</h3><p>Construimos tu sitio con código limpio, rápido y seguro. Nada de plantillas vulnerables: tu web volará y nunca perderás una venta por caídas del sistema.</p></div>
+        <div class="paso reveal"><h3>Desarrollo</h3><p>Armamos tu web y la revisamos en celular y computadora antes de enseñártela.</p></div>
         <div class="paso reveal"><h3>Ajustes</h3><p>Aplicamos tus rondas de cambios hasta que todo quede como lo imaginaste.</p></div>
         <div class="paso reveal"><h3>Lanzamiento</h3><p>Publicamos tu web en tu dominio, conectada a Google y lista para recibir clientes.</p></div>
       </div>
@@ -924,44 +894,23 @@
   <!-- 9. POR QUÉ VITRINA -->
   <section class="porque">
     <div class="contenedor">
-      <span class="eyebrow">Por qué Vitrina</span>
-      <h2 class="reveal">Lo que hacemos distinto</h2>
+      <h2 class="reveal">Cómo trabajamos contigo</h2>
       <div class="grid-porque">
         <div class="razon reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div>
-            <h3>Seguridad y velocidad reales</h3>
-            <p>Construimos sitios estáticos: sin plugins desactualizados ni bases de datos expuestas. Tu web carga en segundos y no amanece hackeada.</p>
-          </div>
+          <h3>Rápida</h3>
+          <p>Tu web abre en segundos en el celular. Nadie se queda esperando a una página lenta.</p>
         </div>
         <div class="razon reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div>
-            <h3>Atención cercana</h3>
-            <p>Hablas directo con quien diseña y construye tu proyecto, por WhatsApp y en tu idioma. Sin tickets, sin intermediarios, sin esperar días por una respuesta.</p>
-          </div>
+          <h3>Directo</h3>
+          <p>Hablas por WhatsApp con la persona que hace tu web. Nada de tickets ni intermediarios.</p>
         </div>
         <div class="razon reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <div>
-            <h3>Entrega rápida</h3>
-            <p>Procesos claros y herramientas modernas: tu web sale en semanas, no en meses. Y sabes en qué paso está tu proyecto en todo momento.</p>
-          </div>
+          <h3>Con fechas</h3>
+          <p>Antes de empezar quedamos en qué te entregamos y cuándo.</p>
         </div>
         <div class="razon reveal">
-          <div class="icono-caja">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          </div>
-          <div>
-            <h3>El carrito de WhatsApp</h3>
-            <p>Tus clientes arman su pedido en la web y te llega listo a tu WhatsApp, sin que copies nada a mano. Las agencias grandes no lo ofrecen; nosotros lo creamos para negocios como el tuyo.</p>
-          </div>
+          <h3>Pedidos por WhatsApp</h3>
+          <p>Tus clientes arman su pedido en tu web y a ti te llega listo al chat, sin copiar nada a mano. Te lo dejamos funcionando.</p>
         </div>
       </div>
     </div>
@@ -975,20 +924,19 @@
     <div class="contenedor">
       <div class="sesion-caja reveal">
         <div>
-          <span class="eyebrow">Sesión estratégica gratuita</span>
-          <h2>30 minutos. Un plan claro para tu negocio.</h2>
+          <h2>Conversemos 30 minutos</h2>
           <ul class="lista-sesion">
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Revisamos juntos tu presencia digital actual</span>
+              <span>Miramos juntos cómo se ve hoy tu negocio en Google, Instagram y WhatsApp.</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Sales con una <strong style="color:var(--blanco)">Hoja de Ruta Digital</strong> personalizada para tu negocio. Es tuya, trabajes con nosotros o no.</span>
+              <span>Te contamos qué mejoraríamos primero.</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Te decimos qué plan te conviene y cuánto costaría, sin rodeos</span>
+              <span>Y, si te interesa, cuánto costaría.</span>
             </li>
           </ul>
         </div>
@@ -996,7 +944,6 @@
           <a class="btn btn-primario" href="https://cal.com/somos-vitrina-ssmui4" rel="noopener" target="_blank">Agenda tu sesión gratuita</a>
           <!-- WA-PROVISIONAL -->
           <a class="btn btn-secundario" href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20quiero%20agendar%20mi%20sesi%C3%B3n%20estrat%C3%A9gica%20gratuita." rel="noopener">Prefiero escribir por WhatsApp</a>
-          <span class="caption">Sin ventas. Sin presión. Solo un plan para tu negocio.</span>
         </div>
       </div>
     </div>
@@ -1007,7 +954,6 @@
     <div class="contenedor">
       <div class="contacto-caja reveal">
         <div>
-          <span class="eyebrow">Escríbenos</span>
           <h2>Cuéntanos de tu negocio.</h2>
           <p class="intro">Déjanos tus datos y te respondemos por el medio que prefieras. Sin compromiso.</p>
         </div>
@@ -1023,7 +969,7 @@
             </div>
             <div class="campo">
               <label for="cCorreo">Correo electrónico</label>
-              <input id="cCorreo" name="email" type="email" autocomplete="email" required>
+              <input id="cCorreo" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="off" required>
             </div>
           </div>
           <div class="fila-doble">
@@ -1062,7 +1008,7 @@
       <div class="grid-footer">
         <div class="footer-marca">
           <img src="/assets/logo-footer.webp" alt="Logo de Vitrina Studio" width="44" height="44" loading="lazy">
-          <p>Diseño web, branding y presencia digital para negocios locales que quieren destacar.</p>
+          <p><strong>Vitrina Studio.</strong> Webs y marcas para que tu negocio se luzca en internet.</p>
         </div>
         <div>
           <h3>Navegación</h3>
@@ -1087,8 +1033,8 @@
               somosvitrina.pe@gmail.com
             </a>
             <a href="#inicio">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              Lima, Perú
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Atendemos en todo el Perú
             </a>
             <a href="https://www.instagram.com/somosvitrina.pe/" rel="noopener" target="_blank" aria-label="Instagram de Vitrina Studio">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
@@ -1171,6 +1117,14 @@
     var clickBlocked = false;   /* evita click al soltar drag */
     var last = null;
     var halfW = 0;
+    var paused = false;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Pausar en hover, foco (teclado) o toque */
+    wrap.addEventListener('mouseenter', function(){ paused = true; });
+    wrap.addEventListener('mouseleave', function(){ paused = false; });
+    wrap.addEventListener('focusin', function(){ paused = true; });
+    wrap.addEventListener('focusout', function(){ paused = false; });
 
     function calcHalf(){
       var gap = 28;
@@ -1245,7 +1199,7 @@
       if(!last){ last = ts; }
       var dt = Math.min(ts - last, 50);
       last = ts;
-      if(!dragging){
+      if(!dragging && !paused && !reduceMotion){
         px += vel * dt / 16.67;
         if(halfW > 0 && px >= halfW){ px -= halfW; }
       }
@@ -1301,6 +1255,7 @@
       var b=CONFIG.bounce/100, stiff=.04+(1-b)*.22, damp=.92-b*.28;
       var R=CONFIG.radius*dpr, F=CONFIG.force*dpr, maxMove=0;
       ctx.clearRect(0,0,W,H);
+      ctx.drawImage(src,0,0); /* base sin huecos: los tiles desplazados se pintan encima */
       for(var i=0; i<tiles.length; i++){
         var t=tiles[i], tox=0, toy=0, tsc=0;
         if(active){
@@ -1422,9 +1377,9 @@
     /* Brillo especular suave que sigue al puntero */
     var rad = Math.max(W, H) * 0.55;
     var g = ctx.createRadialGradient(curX*W, curY*H, 0, curX*W, curY*H, rad);
-    g.addColorStop(0, 'rgba(59,130,246,0.14)');
-    g.addColorStop(0.45, 'rgba(59,130,246,0.05)');
-    g.addColorStop(1, 'rgba(59,130,246,0)');
+    g.addColorStop(0, 'rgba(30,144,255,0.14)');
+    g.addColorStop(0.45, 'rgba(30,144,255,0.05)');
+    g.addColorStop(1, 'rgba(30,144,255,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
@@ -1434,9 +1389,9 @@
       var sy = (0.15 + 0.7 * scrollP) * H;
       var rad2 = Math.max(W, H) * 0.42;
       var g2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad2);
-      g2.addColorStop(0, 'rgba(59,130,246,0.10)');
-      g2.addColorStop(0.5, 'rgba(59,130,246,0.03)');
-      g2.addColorStop(1, 'rgba(59,130,246,0)');
+      g2.addColorStop(0, 'rgba(30,144,255,0.10)');
+      g2.addColorStop(0.5, 'rgba(30,144,255,0.03)');
+      g2.addColorStop(1, 'rgba(30,144,255,0)');
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, W, H);
     }
