@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro de Reclamaciones — Vitrina Studio</title>
+  <meta name="description" content="Libro de Reclamaciones virtual de Vitrina Studio. Registra aquí tu queja o reclamo.">
+  <link rel="canonical" href="https://vitrina-studio.com/libro-de-reclamaciones">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --negro:#0B0B0B;--sup-1:#111111;--sup-2:#161616;--azul:#3B82F6;--azul-press:#2563EB;
+      --blanco:#FFFFFF;--gris-1:#C3C7CF;--gris-2:#8B919D;--linea:rgba(255,255,255,.08);
+      --display:'Syne',sans-serif;--cuerpo:'DM Sans',sans-serif;--radio:14px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--negro);color:var(--gris-1);font-family:var(--cuerpo);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+    a:hover{color:#5593F8}
+    .barra{border-bottom:1px solid var(--linea);background:var(--sup-1)}
+    .barra .caja{width:min(860px,100% - 32px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .marca{display:inline-flex;align-items:center;gap:10px;color:var(--blanco);text-decoration:none;font-family:var(--display);font-weight:700;letter-spacing:.04em}
+    .volver{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+    main{width:min(860px,100% - 32px);margin-inline:auto;padding-block:48px 80px}
+    h1{font-family:var(--display);color:var(--blanco);font-size:clamp(2rem,1.2rem + 3.5vw,3rem);line-height:1.1;margin-bottom:12px}
+    h2{font-family:var(--display);color:var(--blanco);font-size:1.15rem;line-height:1.2;margin:32px 0 12px}
+    p{margin-bottom:14px}
+    strong{color:var(--blanco)}
+    .recuadro{border:1px solid rgba(59,130,246,.4);border-radius:var(--radio);padding:18px 20px;background:rgba(59,130,246,.06);margin:20px 0}
+    .proveedor{font-size:.98rem}
+    .grupo{display:grid;gap:14px}
+    .fila{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+    @media(max-width:620px){.fila{grid-template-columns:1fr}}
+    .campo{display:grid;gap:6px}
+    .campo label,.campo .etq{font-size:.9rem;font-weight:600;color:var(--gris-1)}
+    .campo input[type=text],.campo input[type=email],.campo input[type=tel],.campo input[type=number],.campo textarea{
+      width:100%;background:var(--sup-2);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:var(--blanco);
+      font:inherit;font-size:1rem;padding:12px 14px;min-height:48px}
+    .campo textarea{min-height:130px;resize:vertical}
+    .campo input:focus,.campo textarea:focus{outline:2px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+    .opciones{display:flex;flex-wrap:wrap;gap:18px}
+    .opciones label{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:var(--gris-1);min-height:44px;cursor:pointer}
+    .opciones input{width:20px;height:20px;accent-color:var(--azul)}
+    .ayuda{color:var(--gris-2);font-size:.88rem}
+    .nota{color:var(--gris-2);font-size:.88rem;line-height:1.55}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;
+      font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+    .btn-primario{background:var(--azul);color:var(--blanco)}
+    .btn-primario:hover{background:var(--azul-press);color:var(--blanco)}
+    .btn-primario[disabled]{opacity:.6;cursor:wait}
+    .btn-sec{background:transparent;border-color:rgba(255,255,255,.25);color:var(--blanco)}
+    .btn-sec:hover{border-color:var(--blanco);color:var(--blanco)}
+    .estado{min-height:1.4em;font-size:.95rem;margin-top:12px}
+    .estado.error{color:#ff8f8f}
+    .oculto{display:none!important}
+    .honeypot{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+    /* Copia de la hoja */
+    .hoja{background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;margin:22px 0;font-size:.95rem;line-height:1.45;overflow:hidden}
+    .hoja h3{background:#c9c9c9;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:.9rem;padding:8px 12px;text-transform:uppercase}
+    .hoja .cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#c9c9c9;color:#111;font-family:Arial,Helvetica,sans-serif;font-weight:700;padding:10px 12px}
+    .hoja dl{display:grid;grid-template-columns:minmax(120px,30%) 1fr;font-family:Arial,Helvetica,sans-serif}
+    .hoja dt,.hoja dd{padding:8px 12px;border-top:1px solid #ddd}
+    .hoja dt{font-weight:700;font-size:.85rem;text-transform:uppercase}
+    .hoja dd{white-space:pre-wrap;word-break:break-word}
+    .hoja .pie{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;padding:10px 12px;border-top:1px solid #ddd;color:#333}
+    .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+    footer{border-top:1px solid var(--linea);background:var(--sup-1);padding:28px 16px;text-align:center;color:var(--gris-2);font-size:.9rem}
+    footer a{color:var(--gris-1)}
+    @media print{
+      body{background:#fff;color:#000}
+      .barra,footer,.no-imprimir{display:none!important}
+      main{width:100%;padding:0}
+      .hoja{border-color:#000;margin:0}
+    }
+  </style>
+</head>
+<body>
+  <header class="barra no-imprimir">
+    <div class="caja">
+      <a class="marca" href="/"><img src="/assets/logo-nav.webp" alt="Logo de Vitrina Studio" width="34" height="34">VITRINA STUDIO</a>
+      <a class="volver" href="/">&larr; Volver al inicio</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="vistaFormulario">
+      <h1>Libro de Reclamaciones</h1>
+      <p>Aquí puedes registrar una <strong>queja</strong> o un <strong>reclamo</strong> sobre nuestros servicios. Al enviarla, verás una copia de tu hoja que puedes imprimir, guardar en PDF o enviarte por correo.</p>
+
+      <div class="recuadro proveedor">
+        <strong>Proveedor:</strong> SANTIAGO MAXIMILIANO HIDALGO NASHNATE (Vitrina Studio)<br>
+        <strong>RUC:</strong> 10750501431<br>
+        <strong>Domicilio:</strong> Calle Los Conquistadores 242, San Juan de Miraflores, Lima, Perú
+      </div>
+
+      <form id="formReclamo" novalidate>
+        <input type="hidden" name="access_key" value="230d9108-e5d8-4228-b321-2ae19d81da01">
+        <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <h2>1. Identificación del consumidor reclamante</h2>
+        <div class="grupo">
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="documento">DNI / CE *</label>
+              <input type="text" id="documento" name="documento" inputmode="numeric" autocomplete="off" required>
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="domicilio">Domicilio *</label>
+            <input type="text" id="domicilio" name="domicilio" autocomplete="street-address" required>
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico *</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label for="apoderado">Si eres menor de edad: nombre del padre, madre o apoderado</label>
+            <input type="text" id="apoderado" name="apoderado">
+          </div>
+        </div>
+
+        <h2>2. Identificación del bien contratado</h2>
+        <div class="grupo">
+          <div class="campo">
+            <span class="etq" id="etqBien">Tipo *</span>
+            <div class="opciones" role="radiogroup" aria-labelledby="etqBien">
+              <label><input type="radio" name="bien" value="Producto" required> Producto</label>
+              <label><input type="radio" name="bien" value="Servicio" required> Servicio</label>
+            </div>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="monto">Monto reclamado (S/)</label>
+              <input type="text" id="monto" name="monto" inputmode="decimal" placeholder="Si no aplica, déjalo vacío">
+            </div>
+            <div class="campo">
+              <label for="descripcion">Descripción del servicio o producto *</label>
+              <input type="text" id="descripcion" name="descripcion" required>
+            </div>
+          </div>
+        </div>
+
+        <h2>3. Detalle de la reclamación y pedido del consumidor</h2>
+        <div class="grupo">
+          <div class="campo">
+            <span class="etq" id="etqTipo">Tipo de registro *</span>
+            <div class="opciones" role="radiogroup" aria-labelledby="etqTipo">
+              <label><input type="radio" name="tipo" value="Reclamo" required> Reclamo</label>
+              <label><input type="radio" name="tipo" value="Queja" required> Queja</label>
+            </div>
+            <p class="ayuda"><strong>Reclamo:</strong> disconformidad relacionada con los productos o servicios. <strong>Queja:</strong> disconformidad no relacionada con los productos o servicios, o malestar con la atención al público.</p>
+          </div>
+          <div class="campo">
+            <label for="detalle">Detalle *</label>
+            <textarea id="detalle" name="detalle" required></textarea>
+          </div>
+          <div class="campo">
+            <label for="pedido">Pedido *</label>
+            <textarea id="pedido" name="pedido" required></textarea>
+          </div>
+        </div>
+
+        <p class="nota" style="margin-top:20px">Usaremos tus datos solo para atender este reclamo o queja, conforme a nuestra <a href="/privacidad">política de privacidad</a>. La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI. El proveedor debe dar respuesta en un plazo no mayor a quince (15) días hábiles, el cual es improrrogable.</p>
+
+        <div class="acciones">
+          <button type="submit" class="btn btn-primario" id="btnEnviar">Enviar hoja de reclamación</button>
+        </div>
+        <p class="estado" id="estado" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div id="vistaCopia" class="oculto">
+      <div class="no-imprimir">
+        <h1>Reclamo registrado</h1>
+        <p>Recibimos tu hoja de reclamación. Te responderemos por escrito en un plazo máximo de <strong>15 días hábiles</strong>. Esta es tu copia: imprímela, guárdala en PDF o envíatela por correo.</p>
+      </div>
+      <article class="hoja" id="hoja" aria-label="Copia de tu hoja de reclamación"></article>
+      <div class="acciones no-imprimir">
+        <button type="button" class="btn btn-primario" id="btnImprimir">Imprimir o guardar en PDF</button>
+        <a class="btn btn-sec" id="btnCorreo" href="#">Enviarme la copia por correo</a>
+        <a class="btn btn-sec" href="/">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Vitrina Studio · <a href="/privacidad">Política de privacidad</a> · <a href="/terminos">Términos y condiciones</a></p>
+  </footer>
+
+  <script>
+  (function(){
+    var PROV = {
+      nombre:'SANTIAGO MAXIMILIANO HIDALGO NASHNATE',
+      ruc:'10750501431',
+      domicilio:'CALLE LOS CONQUISTADORES 242, SAN JUAN DE MIRAFLORES, LIMA'
+    };
+    var form=document.getElementById('formReclamo');
+    var estado=document.getElementById('estado');
+    var btn=document.getElementById('btnEnviar');
+    var vistaForm=document.getElementById('vistaFormulario');
+    var vistaCopia=document.getElementById('vistaCopia');
+    var hoja=document.getElementById('hoja');
+    var textoCopia='';
+
+    function pad(n){return String(n).padStart(2,'0');}
+    function ahoraLima(){
+      var f=new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+      var p={};f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+      return {
+        fecha:p.day+'/'+p.month+'/'+p.year,
+        hora:p.hour+':'+p.minute+':'+p.second,
+        codigo:'LR-'+p.year+p.month+p.day+'-'+p.hour+p.minute+p.second
+      };
+    }
+    function msg(t,c){estado.textContent=t;estado.className='estado '+(c||'');}
+    function val(n){var e=form.elements[n];return e?String(e.value||'').trim():'';}
+    function radio(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+
+    function fila(dl,k,v){
+      var dt=document.createElement('dt');dt.textContent=k;
+      var dd=document.createElement('dd');dd.textContent=v||'—';
+      dl.appendChild(dt);dl.appendChild(dd);
+    }
+    function sec(t){var h=document.createElement('h3');h.textContent=t;hoja.appendChild(h);}
+
+    function pintarHoja(d){
+      hoja.textContent='';
+      var cab=document.createElement('div');cab.className='cab';
+      var a=document.createElement('span');a.textContent='LIBRO DE RECLAMACIONES · HOJA DE RECLAMACIÓN VIRTUAL';
+      var b=document.createElement('span');b.textContent='N° '+d.codigo;
+      cab.appendChild(a);cab.appendChild(b);hoja.appendChild(cab);
+
+      var dl0=document.createElement('dl');
+      fila(dl0,'Fecha',d.fecha+' '+d.hora+' (hora de Lima)');
+      fila(dl0,'Proveedor',PROV.nombre);
+      fila(dl0,'RUC',PROV.ruc);
+      fila(dl0,'Domicilio',PROV.domicilio);
+      hoja.appendChild(dl0);
+
+      sec('1. Identificación del consumidor reclamante');
+      var dl1=document.createElement('dl');
+      fila(dl1,'Nombre',d.nombre);fila(dl1,'DNI / CE',d.documento);fila(dl1,'Domicilio',d.domicilio);
+      fila(dl1,'Teléfono',d.telefono);fila(dl1,'E-mail',d.email);
+      fila(dl1,'Padre, madre o apoderado (si es menor)',d.apoderado);
+      hoja.appendChild(dl1);
+
+      sec('2. Identificación del bien contratado');
+      var dl2=document.createElement('dl');
+      fila(dl2,'Producto / Servicio',d.bien);fila(dl2,'Monto reclamado',d.monto?('S/ '+d.monto):'');
+      fila(dl2,'Descripción',d.descripcion);
+      hoja.appendChild(dl2);
+
+      sec('3. Detalle de la reclamación y pedido del consumidor');
+      var dl3=document.createElement('dl');
+      fila(dl3,'Tipo',d.tipo);fila(dl3,'Detalle',d.detalle);fila(dl3,'Pedido',d.pedido);
+      hoja.appendChild(dl3);
+
+      sec('4. Observaciones y acciones adoptadas por el proveedor');
+      var dl4=document.createElement('dl');
+      fila(dl4,'Fecha de comunicación de la respuesta','Pendiente');
+      hoja.appendChild(dl4);
+
+      var pie=document.createElement('div');pie.className='pie';
+      pie.textContent='RECLAMO: disconformidad relacionada a los productos o servicios. QUEJA: disconformidad no relacionada a los productos o servicios; o, malestar o descontento respecto a la atención al público. La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI. El proveedor debe dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles, el cual es improrrogable.';
+      hoja.appendChild(pie);
+    }
+
+    function armarTexto(d){
+      return [
+        'LIBRO DE RECLAMACIONES - HOJA DE RECLAMACIÓN VIRTUAL',
+        'N° '+d.codigo,
+        'Fecha: '+d.fecha+' '+d.hora+' (hora de Lima)',
+        '',
+        'PROVEEDOR: '+PROV.nombre,
+        'RUC: '+PROV.ruc,
+        'DOMICILIO: '+PROV.domicilio,
+        '',
+        '1. CONSUMIDOR RECLAMANTE',
+        'Nombre: '+d.nombre,
+        'DNI / CE: '+d.documento,
+        'Domicilio: '+d.domicilio,
+        'Teléfono: '+(d.telefono||'-'),
+        'E-mail: '+d.email,
+        'Padre, madre o apoderado: '+(d.apoderado||'-'),
+        '',
+        '2. BIEN CONTRATADO',
+        'Tipo: '+d.bien,
+        'Monto reclamado: '+(d.monto?('S/ '+d.monto):'-'),
+        'Descripción: '+d.descripcion,
+        '',
+        '3. DETALLE Y PEDIDO',
+        'Tipo: '+d.tipo,
+        'Detalle: '+d.detalle,
+        'Pedido: '+d.pedido,
+        '',
+        'El proveedor debe responder en un plazo no mayor a 15 días hábiles, improrrogable.'
+      ].join('\n');
+    }
+
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      msg('');
+      var req=['nombre','documento','domicilio','email','descripcion','detalle','pedido'];
+      for(var i=0;i<req.length;i++){
+        if(!val(req[i])){msg('Completa los campos marcados con *.','error');form.elements[req[i]].focus();return;}
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){msg('Revisa tu correo electrónico.','error');form.elements.email.focus();return;}
+      if(!radio('bien')){msg('Elige si es un producto o un servicio.','error');return;}
+      if(!radio('tipo')){msg('Elige si es un reclamo o una queja.','error');return;}
+      if(form.elements.botcheck.checked){return;}
+
+      var t=ahoraLima();
+      var d={
+        codigo:t.codigo,fecha:t.fecha,hora:t.hora,
+        nombre:val('nombre'),documento:val('documento'),domicilio:val('domicilio'),
+        telefono:val('telefono'),email:val('email'),apoderado:val('apoderado'),
+        bien:radio('bien'),monto:val('monto'),descripcion:val('descripcion'),
+        tipo:radio('tipo'),detalle:val('detalle'),pedido:val('pedido')
+      };
+      textoCopia=armarTexto(d);
+
+      btn.disabled=true;msg('Enviando…');
+      fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          access_key:val('access_key')||form.elements.access_key.value,
+          subject:'Hoja de reclamación '+d.codigo+' ('+d.tipo+')',
+          from_name:'Libro de Reclamaciones - Vitrina Studio',
+          name:d.nombre,
+          email:d.email,
+          message:textoCopia
+        })
+      }).then(function(r){return r.json();}).then(function(j){
+        if(j&&j.success){
+          pintarHoja(d);
+          var mail=document.getElementById('btnCorreo');
+          mail.href='mailto:'+encodeURIComponent(d.email)+'?subject='+encodeURIComponent('Copia de mi hoja de reclamación '+d.codigo+' - Vitrina Studio')+'&body='+encodeURIComponent(textoCopia);
+          vistaForm.classList.add('oculto');
+          vistaCopia.classList.remove('oculto');
+          window.scrollTo(0,0);
+        }else{
+          btn.disabled=false;
+          msg('No pudimos registrar tu hoja. Inténtalo otra vez o escríbenos a somosvitrina.pe@gmail.com.','error');
+        }
+      }).catch(function(){
+        btn.disabled=false;
+        msg('No pudimos registrar tu hoja. Revisa tu conexión o escríbenos a somosvitrina.pe@gmail.com.','error');
+      });
+    });
+
+    document.getElementById('btnImprimir').addEventListener('click',function(){window.print();});
+  })();
+  </script>
+</body>
+</html>

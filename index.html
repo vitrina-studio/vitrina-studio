@@ -43,7 +43,7 @@
     "url": "https://vitrina-studio.com/",
     "logo": "https://vitrina-studio.com/assets/favicon-192.png",
     "image": "https://vitrina-studio.com/assets/og-image.png",
-    "telephone": "+51904113558",
+    "email": "somosvitrina.pe@gmail.com",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Lima",
@@ -213,6 +213,9 @@
       animation:zoomLento 42s ease-in-out infinite alternate;
     }
     @keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.1)}}
+    .hero-fondo canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+    .hero-fondo.tiles-activo img{display:none}
+    .hero-fondo.tiles-activo canvas{display:block}
     .hero-fondo::after{
       content:"";position:absolute;inset:0;
       background:
@@ -288,7 +291,7 @@
     .plan .btn{width:100%}
     .plan-destacado{
       background:var(--sup-3);border-color:rgba(59,130,246,.55);
-      box-shadow:0 0 0 1px rgba(59,130,246,.35);
+      box-shadow:0 0 0 1px rgba(59,130,246,.35), 0 12px 40px rgba(59,130,246,.18);
     }
     @media (min-width:1100px){
       .plan-destacado{transform:scale(1.035)}
@@ -530,6 +533,45 @@
       color:var(--gris-2);font-size:var(--t-caption);
     }
 
+    /* ============ CONTACTO ============ */
+    .contacto-caja{
+      background:rgba(13,13,13,.58);border:1px solid var(--linea);border-radius:var(--radio);
+      padding:clamp(var(--s-4), 5vw, var(--s-8));display:grid;gap:var(--s-4);
+    }
+    @media (min-width:900px){.contacto-caja{grid-template-columns:1fr 1.2fr;align-items:start}}
+    .contacto-caja h2{max-width:16ch}
+    .contacto-caja p.intro{color:var(--gris-1);margin-top:var(--s-2)}
+    .form-contacto{display:grid;gap:var(--s-2)}
+    .campo{display:grid;gap:6px}
+    .campo label{font-size:var(--t-caption);font-weight:600;color:var(--gris-1)}
+    .campo input,.campo textarea,.campo select{
+      width:100%;min-height:48px;padding:12px 14px;border-radius:var(--radio);
+      background:var(--sup-2);color:var(--blanco);border:1.5px solid rgba(255,255,255,.14);
+      font-family:var(--cuerpo);font-size:1rem;
+    }
+    .campo textarea{min-height:120px;resize:vertical}
+    .campo input:focus,.campo textarea:focus,.campo select:focus{outline:2px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+    .fila-doble{display:grid;gap:var(--s-2)}
+    @media (min-width:600px){.fila-doble{grid-template-columns:1fr 1fr}}
+    .consentimiento{display:flex;gap:12px;align-items:flex-start;color:var(--gris-1);font-size:var(--t-caption)}
+    .consentimiento input{flex:none;width:22px;height:22px;margin-top:2px;accent-color:var(--azul)}
+    .consentimiento a{color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+    .oculto-bot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .form-estado{min-height:1.4em;font-size:var(--t-caption)}
+    .form-estado.ok{color:#7ddc9a}
+    .form-estado.error{color:#ff8f8f}
+    .btn[disabled]{opacity:.6;cursor:not-allowed}
+    .legal-datos{display:flex;flex-direction:column;gap:6px}
+    .legal-enlaces{display:flex;flex-wrap:wrap;gap:6px 18px}
+    .legal-enlaces a{color:var(--gris-1);text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+    .legal-enlaces a:hover{color:var(--blanco)}
+    .aviso-libro{
+      display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:var(--radio);
+      padding:10px 14px;border:2px solid transparent;text-decoration:none;
+    }
+    .aviso-libro img{display:block;width:150px;height:auto}
+    .aviso-libro:hover,.aviso-libro:focus-visible{border-color:var(--azul)}
+
     /* ============ BOTÓN FLOTANTE WHATSAPP ============ */
     .wsp-flotante{
       position:fixed;right:18px;bottom:18px;z-index:35;
@@ -578,9 +620,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Lima, Perú
       </span>
-      <a href="https://wa.me/51904113558?text=Hola%20Vitrina%20Studio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noopener">
+      <!-- WA-PROVISIONAL: número personal temporal; cambiar por el de Vitrina al recuperarlo -->
+      <a href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noopener">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        +51 904 113 558
+        +51 925 466 721
       </a>
     </div>
   </div>
@@ -618,15 +661,16 @@
 
   <!-- 3. HERO -->
   <header class="hero" id="inicio">
-    <div class="hero-fondo" aria-hidden="true">
+    <div class="hero-fondo" id="heroFondo" aria-hidden="true">
       <picture>
         <source media="(max-width:767px)" srcset="/assets/hero-lima-movil.webp">
-        <img src="/assets/hero-lima.webp" alt="" width="1920" height="1280" fetchpriority="high">
+        <img id="heroImg" src="/assets/hero-lima.webp" alt="" width="1920" height="1280" fetchpriority="high">
       </picture>
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
     </div>
     <div class="contenedor">
     <h1>Haz que tu marca <span class="acento">destaque</span></h1>
-    <p>Diseñamos webs y marcas que convierten visitas en clientes para restaurantes, tiendas y emprendedores de Lima. Que tu negocio se vea tan bien online como lo es en persona.</p>
+    <p>Diseñamos webs y marcas que convierten visitas en clientes para restaurantes, tiendas y emprendedores de Lima. Para que tu negocio se vea online tan profesional como lo es en realidad.</p>
     <div class="hero-ctas">
       <a class="btn btn-primario" href="#sesion">Agenda tu sesión gratuita</a>
       <a class="btn btn-secundario" href="#proyectos">Ver proyectos</a>
@@ -682,28 +726,7 @@
           </div>
         </a>
 
-        <!-- SLIDE 3: Vitrina Studio -->
-        <a class="slide" href="https://vitrina-studio.com" target="_blank" rel="noopener" aria-label="Ver proyecto Vitrina Studio">
-          <div class="slide-browser">
-            <div class="browser-dots"><span></span><span></span><span></span></div>
-            <div class="browser-url">vitrina-studio.com</div>
-          </div>
-          <div class="slide-img-wrap">
-            <img src="/assets/proyecto-vitrina.webp" alt="Web de Vitrina Studio: portada con identidad de marca" width="1200" height="675" loading="lazy">
-            <span class="slide-badge">Web + Identidad</span>
-          </div>
-          <div class="slide-info">
-            <div>
-              <h3>Vitrina Studio</h3>
-              <span class="caption">Estudio digital · Identidad + web propia</span>
-            </div>
-            <div class="slide-arrow" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- SLIDE 4: Elizabeth Nail Artist -->
+        <!-- SLIDE 3: Elizabeth Nail Artist -->
         <a class="slide" href="https://elizabeth-nail-artist.pages.dev/" target="_blank" rel="noopener" aria-label="Ver proyecto Elizabeth Nail Artist">
           <div class="slide-browser">
             <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -724,7 +747,7 @@
           </div>
         </a>
 
-        <!-- SLIDE 5: Placeholder -->
+        <!-- SLIDE 4: Placeholder -->
         <a class="slide slide-placeholder" href="#sesion" aria-label="Agendar sesión para tu proyecto">
           <div class="slide-browser">
             <div class="browser-dots"><span></span><span></span><span></span></div>
@@ -760,11 +783,11 @@
       <div class="sintomas">
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <p><strong>Tu carta es un PDF borroso</strong> que mandas por WhatsApp y nadie puede leer desde el celular.</p>
+          <p><strong>Tu cliente te pide info por WhatsApp</strong> y le mandas capturas, audios y PDFs sueltos. Pierdes la venta antes de mostrar precio.</p>
         </div>
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
-          <p><strong>Tu local se ve increíble</strong>, pero tu Instagram no lo cuenta y tus fotos no le hacen justicia.</p>
+          <p><strong>Tu negocio se ve bien en persona</strong>, pero tus fotos y tu Instagram no lo cuentan igual.</p>
         </div>
         <div class="sintoma reveal">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -804,7 +827,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
           </div>
           <h3>Presencia Digital</h3>
-          <p>Que te encuentren y te compren: ficha de Google optimizada, datos estructurados, plantillas para redes y el sistema de pedidos por WhatsApp con carrito que tus clientes van a amar.</p>
+          <p>Que te encuentren y te compren: ficha de Google optimizada, datos estructurados, plantillas para redes y nuestro sistema de pedidos: tu cliente arma su pedido en la web y te llega listo a tu WhatsApp, sin que copies nada a mano.</p>
         </article>
       </div>
     </div>
@@ -823,7 +846,7 @@
           <h3>Presencia Básica</h3>
           <p class="ideal">Ideal para: emprendedores, servicios locales y proyectos personales.</p>
           <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Landing de 1 página, diseñada a medida y responsive</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Landing de 1 página (1 sección), diseñada a medida y responsive</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Botón de WhatsApp directo a tu chat</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>SEO base para aparecer en Google</span></li>
             <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Dominio y hosting gratis el primer año</strong></span></li>
@@ -865,14 +888,15 @@
 
         <article class="plan reveal">
           <h3>Tienda Virtual</h3>
-          <p class="ideal">Ideal para: negocios que venden productos online.</p>
+          <p class="ideal">Ideal para: negocios que venden productos online y necesitan escalar.</p>
           <ul>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tienda en Shopify o WooCommerce (con configuración de seguridad avanzada y optimización anti-hackeos)</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Catálogo de productos cargado y organizado</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Pagos online configurados</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Capacitación para que la manejes tú</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tienda en Shopify o WooCommerce, configurada con seguridad anti-hackeos</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Catálogo de productos cargado y organizado por categorías</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Pagos online configurados y probados</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Capacitación 1-a-1 para que la manejes tú sin depender de nadie</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>2 rondas de cambios incluidas</span></li>
           </ul>
-          <p class="nota">La mensualidad de la plataforma y las comisiones de pago las paga el cliente.</p>
+          <p class="nota">La mensualidad de la plataforma y las comisiones de pago corren por cuenta del cliente.</p>
           <a class="btn btn-secundario" href="#sesion">Cotiza en tu sesión gratuita</a>
         </article>
 
@@ -936,7 +960,7 @@
           </div>
           <div>
             <h3>El carrito de WhatsApp</h3>
-            <p>Tus clientes arman su pedido en la web y te llega listo a tu WhatsApp. Las agencias grandes no lo ofrecen; nosotros lo creamos para negocios como el tuyo.</p>
+            <p>Tus clientes arman su pedido en la web y te llega listo a tu WhatsApp, sin que copies nada a mano. Las agencias grandes no lo ofrecen; nosotros lo creamos para negocios como el tuyo.</p>
           </div>
         </div>
       </div>
@@ -960,7 +984,7 @@
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Sales con una <strong style="color:var(--blanco)">Hoja de Ruta Digital</strong> personalizada para tu negocio, tuya te quedes o no</span>
+              <span>Sales con una <strong style="color:var(--blanco)">Hoja de Ruta Digital</strong> personalizada para tu negocio. Es tuya, trabajes con nosotros o no.</span>
             </li>
             <li>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -970,9 +994,59 @@
         </div>
         <div class="sesion-accion">
           <a class="btn btn-primario" href="https://cal.com/somos-vitrina-ssmui4" rel="noopener" target="_blank">Agenda tu sesión gratuita</a>
-          <a class="btn btn-secundario" href="https://wa.me/51904113558?text=Hola%20Vitrina%20Studio%2C%20quiero%20agendar%20mi%20sesi%C3%B3n%20estrat%C3%A9gica%20gratuita." rel="noopener">Prefiero escribir por WhatsApp</a>
+          <!-- WA-PROVISIONAL -->
+          <a class="btn btn-secundario" href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20quiero%20agendar%20mi%20sesi%C3%B3n%20estrat%C3%A9gica%20gratuita." rel="noopener">Prefiero escribir por WhatsApp</a>
           <span class="caption">Sin ventas. Sin presión. Solo un plan para tu negocio.</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10b. CONTACTO -->
+  <section id="contacto">
+    <div class="contenedor">
+      <div class="contacto-caja reveal">
+        <div>
+          <span class="eyebrow">Escríbenos</span>
+          <h2>Cuéntanos de tu negocio.</h2>
+          <p class="intro">Déjanos tus datos y te respondemos por el medio que prefieras. Sin compromiso.</p>
+        </div>
+        <form class="form-contacto" id="formContacto" novalidate>
+          <input type="hidden" name="access_key" value="230d9108-e5d8-4228-b321-2ae19d81da01">
+          <input type="hidden" name="subject" value="Nuevo mensaje desde vitrina-studio.com">
+          <input type="hidden" name="from_name" value="Web Vitrina Studio">
+          <div class="oculto-bot" aria-hidden="true"><label>No llenar este campo<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+          <div class="fila-doble">
+            <div class="campo">
+              <label for="cNombre">Nombre</label>
+              <input id="cNombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="cCorreo">Correo electrónico</label>
+              <input id="cCorreo" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="fila-doble">
+            <div class="campo">
+              <label for="cTel">WhatsApp o teléfono</label>
+              <input id="cTel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="campo">
+              <label for="cNegocio">Tipo de negocio</label>
+              <input id="cNegocio" name="negocio" type="text" placeholder="Ej.: restaurante, salón, tienda" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="cMensaje">Mensaje</label>
+            <textarea id="cMensaje" name="mensaje" required></textarea>
+          </div>
+          <label class="consentimiento" for="cConsent">
+            <input id="cConsent" name="consentimiento" type="checkbox" value="si" required>
+            <span>Acepto que Vitrina Studio use estos datos para responder mi consulta, según la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span>
+          </label>
+          <button class="btn btn-primario" type="submit" id="btnEnviar">Enviar mensaje</button>
+          <p class="form-estado" id="formEstado" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -1003,9 +1077,14 @@
         <div>
           <h3>Contacto</h3>
           <div class="footer-links">
-            <a href="https://wa.me/51904113558?text=Hola%20Vitrina%20Studio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noopener">
+            <!-- WA-PROVISIONAL -->
+            <a href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios." rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              +51 904 113 558
+              +51 925 466 721
+            </a>
+            <a href="mailto:somosvitrina.pe@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              somosvitrina.pe@gmail.com
             </a>
             <a href="#inicio">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1015,6 +1094,10 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
               Instagram
             </a>
+            <a href="https://www.facebook.com/profile.php?id=61591224221424" rel="noopener" target="_blank" aria-label="Facebook de Vitrina Studio">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
             <a href="https://www.tiktok.com/@somos.vitrina" rel="noopener" target="_blank" aria-label="TikTok de Vitrina Studio">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
               TikTok
@@ -1023,12 +1106,24 @@
         </div>
       </div>
       <div class="legal">
-        <span>© 2026 Vitrina Studio. Todos los derechos reservados.</span>
+        <div class="legal-datos">
+          <span>© 2026 Vitrina Studio. Todos los derechos reservados.</span>
+          <span>Titular: Santiago Maximiliano Hidalgo Nashnate · RUC 10750501431</span>
+          <nav class="legal-enlaces" aria-label="Información legal">
+            <a href="/privacidad">Política de privacidad</a>
+            <a href="/terminos">Términos y condiciones</a>
+            <a href="/libro-de-reclamaciones">Libro de Reclamaciones</a>
+          </nav>
+        </div>
+        <a class="aviso-libro" href="/libro-de-reclamaciones" aria-label="Libro de Reclamaciones virtual: registra aquí tu queja o reclamo">
+          <img src="/assets/libro-reclamaciones.png" alt="Libro de Reclamaciones" width="150" height="122" loading="lazy">
+        </a>
       </div>
     </div>
   </footer>
 
-  <a class="wsp-flotante" href="https://wa.me/51904113558?text=Hola%20Vitrina%20Studio%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n." rel="noopener" target="_blank" aria-label="Escríbenos por WhatsApp">
+  <!-- WA-PROVISIONAL -->
+  <a class="wsp-flotante" href="https://wa.me/51925466721?text=Hola%20Vitrina%20Studio%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n." rel="noopener" target="_blank" aria-label="Escríbenos por WhatsApp">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   </a>
 
@@ -1159,6 +1254,96 @@
     requestAnimationFrame(tick);
   })();
 
+  /* ===== Hero Tiles — efecto gelatinoso (solo desktop, puntero fino + motion) ===== */
+  (function(){
+    var fondo = document.getElementById('heroFondo');
+    var canvas = document.getElementById('heroCanvas');
+    var img = document.getElementById('heroImg');
+    var hero = document.getElementById('inicio');
+    if(!fondo || !canvas || !img || !hero) return;
+
+    var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(!finePointer || reduce) return; /* móvil/touch/reduced-motion → img estática, cero loop */
+
+    var ctx = canvas.getContext('2d');
+    var CONFIG = {force:46, radius:150, bounce:62, cols:24, shrink:0.22, gap:1, vpos:0.38};
+    var W=0, H=0, dpr=1, cw=0, ch=0, rows=1, tiles=[];
+    var src=document.createElement('canvas'), sctx=src.getContext('2d');
+    var mx=-9999, my=-9999, active=false, running=false, idleTimer=null, rt=null, tries=0;
+
+    /* dibuja la imagen en src con object-fit:cover y object-position center 38% */
+    function cover(){
+      var iw=img.naturalWidth, ih=img.naturalHeight;
+      if(!iw || !ih) return false;
+      var ir=iw/ih, cr=W/H, sw, sh, sx, sy;
+      if(ir>cr){ sh=ih; sw=sh*cr; sx=(iw-sw)/2; sy=0; }
+      else     { sw=iw; sh=sw/cr; sx=0; sy=(ih-sh)*CONFIG.vpos; }
+      sctx.clearRect(0,0,W,H);
+      sctx.drawImage(img, sx,sy,sw,sh, 0,0,W,H);
+      return true;
+    }
+    function build(){
+      var r=fondo.getBoundingClientRect();
+      if(r.width<2 || r.height<2) return false;
+      dpr=Math.min(window.devicePixelRatio||1, 2);
+      W=Math.round(r.width*dpr); H=Math.round(r.height*dpr);
+      canvas.width=W; canvas.height=H; src.width=W; src.height=H;
+      if(!cover()) return false;
+      cw=W/CONFIG.cols; rows=Math.max(1, Math.round(H/cw)); ch=H/rows;
+      tiles=[];
+      for(var ry=0; ry<rows; ry++) for(var c=0; c<CONFIG.cols; c++)
+        tiles.push({x:c*cw, y:ry*ch, cx:c*cw+cw/2, cy:ry*ch+ch/2, ox:0, oy:0, vx:0, vy:0, sc:0, vsc:0});
+      return true;
+    }
+    function drawStatic(){ ctx.clearRect(0,0,W,H); ctx.drawImage(src,0,0); }
+    function frame(){
+      var b=CONFIG.bounce/100, stiff=.04+(1-b)*.22, damp=.92-b*.28;
+      var R=CONFIG.radius*dpr, F=CONFIG.force*dpr, maxMove=0;
+      ctx.clearRect(0,0,W,H);
+      for(var i=0; i<tiles.length; i++){
+        var t=tiles[i], tox=0, toy=0, tsc=0;
+        if(active){
+          var dx=t.cx-mx, dy=t.cy-my, d=Math.sqrt(dx*dx+dy*dy);
+          if(d<R){ var f=1-d/R; f*=f; var inv=d>.001?1/d:0; tox=dx*inv*f*F; toy=dy*inv*f*F; tsc=f*CONFIG.shrink; }
+        }
+        t.vx=(t.vx+(tox-t.ox)*stiff)*damp;
+        t.vy=(t.vy+(toy-t.oy)*stiff)*damp;
+        t.vsc=(t.vsc+(tsc-t.sc)*stiff)*damp;
+        t.ox+=t.vx; t.oy+=t.vy; t.sc+=t.vsc;
+        var mv=Math.abs(t.vx)+Math.abs(t.vy)+Math.abs(t.ox)+Math.abs(t.oy);
+        if(mv>maxMove) maxMove=mv;
+        var s=1-t.sc, dw=cw*s, dh=ch*s;
+        ctx.drawImage(src, t.x,t.y,cw,ch, t.x+t.ox+(cw-dw)/2, t.y+t.oy+(ch-dh)/2, dw+CONFIG.gap, dh+CONFIG.gap);
+      }
+      if(!active && maxMove < 0.3){ running=false; drawStatic(); return; } /* reposo → detiene el loop */
+      requestAnimationFrame(frame);
+    }
+    function start(){ if(!running){ running=true; requestAnimationFrame(frame); } }
+    function onMove(e){
+      var r=fondo.getBoundingClientRect();
+      mx=(e.clientX-r.left)*dpr; my=(e.clientY-r.top)*dpr; active=true;
+      clearTimeout(idleTimer);
+      idleTimer=setTimeout(function(){ active=false; }, 700); /* autocierre por inactividad */
+      start();
+    }
+    function activar(){
+      if(!build()){ if(tries++ < 30){ requestAnimationFrame(activar); } return; }
+      fondo.classList.add('tiles-activo'); /* oculta img, muestra canvas */
+      drawStatic();
+      /* listeners en el hero completo: el canvas va detrás (z-index:-1), no bloquea los CTAs */
+      hero.addEventListener('pointermove', onMove, {passive:true});
+      hero.addEventListener('pointerleave', function(){ active=false; });
+      window.addEventListener('resize', function(){
+        clearTimeout(rt);
+        rt=setTimeout(function(){ if(build()) drawStatic(); }, 150);
+      });
+    }
+
+    if(img.complete && img.naturalWidth) activar();
+    else img.addEventListener('load', activar, {once:true});
+  })();
+
   /* ===== Reveal al hacer scroll ===== */
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduceMotion && 'IntersectionObserver' in window){
@@ -1287,6 +1472,39 @@
     ctx.restore();
   }
   requestAnimationFrame(pintar);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var f=document.getElementById('formContacto');
+  if(!f) return;
+  var estado=document.getElementById('formEstado');
+  var btn=document.getElementById('btnEnviar');
+  function msg(t,c){estado.textContent=t;estado.className='form-estado '+(c||'');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.botcheck && f.botcheck.checked){return;}
+    if(!f.checkValidity()){
+      if(!f.consentimiento.checked){msg('Marca la casilla de consentimiento para poder enviar.','error');}
+      else{msg('Revisa los campos marcados: faltan datos o hay un error.','error');}
+      f.reportValidity();
+      return;
+    }
+    btn.disabled=true;msg('Enviando…');
+    var datos={};
+    new FormData(f).forEach(function(v,k){datos[k]=v;});
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(datos)
+    }).then(function(r){return r.json();}).then(function(j){
+      if(j && j.success){f.reset();msg('Listo, recibimos tu mensaje. Te respondemos pronto.','ok');}
+      else{msg('No pudimos enviarlo. Escríbenos a somosvitrina.pe@gmail.com.','error');}
+    }).catch(function(){
+      msg('No pudimos enviarlo. Escríbenos a somosvitrina.pe@gmail.com.','error');
+    }).then(function(){btn.disabled=false;});
+  });
 })();
 </script>
 </body>
